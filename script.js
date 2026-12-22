@@ -137,7 +137,110 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 8. Minimal IntersectionObserver scroll reveals
+  // 8. Gallery filter & lightbox viewer
+  const filterBtns = document.querySelectorAll(".gallery-filter");
+  const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  let activeIndex = 0;
+
+  const getVisibleItems = () =>
+    galleryItems.filter((item) => !item.classList.contains("is-hidden"));
+
+  const updateLightbox = () => {
+    const visible = getVisibleItems();
+    if (!visible.length) return;
+    activeIndex = (activeIndex + visible.length) % visible.length;
+    const item = visible[activeIndex];
+    const img = item.querySelector("img");
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = item.dataset.caption || img.alt;
+    lightboxCounter.textContent = `${activeIndex + 1} / ${visible.length}`;
+  };
+
+  const openLightbox = (item) => {
+    const visible = getVisibleItems();
+    activeIndex = Math.max(0, visible.indexOf(item));
+    updateLightbox();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      galleryItems.forEach((item) => {
+        const match = filter === "all" || item.dataset.category === filter;
+        item.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+
+  galleryItems.forEach((item) => {
+    item.addEventListener("click", () => openLightbox(item));
+  });
+
+  lightboxClose?.addEventListener("click", closeLightbox);
+  lightboxPrev?.addEventListener("click", () => {
+    activeIndex -= 1;
+    updateLightbox();
+  });
+  lightboxNext?.addEventListener("click", () => {
+    activeIndex += 1;
+    updateLightbox();
+  });
+
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") {
+      activeIndex -= 1;
+      updateLightbox();
+    }
+    if (e.key === "ArrowRight") {
+      activeIndex += 1;
+      updateLightbox();
+    }
+  });
+
+  // 9. Right-side arrow scrolling for Fleet & Packages carousels
+  document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
+    const track = wrapper.querySelector(".carousel-track");
+    const nextBtn = wrapper.querySelector(".carousel-next");
+    if (!track || !nextBtn) return;
+
+    nextBtn.addEventListener("click", () => {
+      const card = track.querySelector(".card");
+      const gap = parseFloat(getComputedStyle(track).gap) || 24;
+      const step = card ? card.offsetWidth + gap : track.clientWidth * 0.8;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      if (track.scrollLeft >= maxScroll - 4) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: step, behavior: "smooth" });
+      }
+    });
+  });
+
+  // 10. Minimal IntersectionObserver scroll reveals
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
