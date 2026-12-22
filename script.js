@@ -220,25 +220,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 9. Right-side arrow scrolling for Fleet & Packages carousels
-  document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
-    const track = wrapper.querySelector(".carousel-track");
-    const nextBtn = wrapper.querySelector(".carousel-next");
-    if (!track || !nextBtn) return;
+// 9. Left/Right arrow scrolling with visibility toggle for Fleet & Packages carousels
+document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
+  const track = wrapper.querySelector(".carousel-track");
+  const prevBtn = wrapper.querySelector(".carousel-prev");
+  const nextBtn = wrapper.querySelector(".carousel-next");
+  if (!track || !prevBtn || !nextBtn) return;
 
-    nextBtn.addEventListener("click", () => {
-      const card = track.querySelector(".card");
-      const gap = parseFloat(getComputedStyle(track).gap) || 24;
-      const step = card ? card.offsetWidth + gap : track.clientWidth * 0.8;
-      const maxScroll = track.scrollWidth - track.clientWidth;
+  const updateArrowVisibility = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const atStart = track.scrollLeft <= 2;
+    const atEnd = track.scrollLeft >= maxScroll - 2;
 
-      if (track.scrollLeft >= maxScroll - 4) {
-        track.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        track.scrollBy({ left: step, behavior: "smooth" });
-      }
-    });
+    prevBtn.hidden = atStart;
+    nextBtn.hidden = atEnd;
+  };
+
+  // Set initial state (left hidden, right visible)
+  updateArrowVisibility();
+
+  track.addEventListener("scroll", updateArrowVisibility, { passive: true });
+  window.addEventListener("resize", updateArrowVisibility);
+
+  nextBtn.addEventListener("click", () => {
+    const card = track.querySelector(".card");
+    const gap = parseFloat(getComputedStyle(track).gap) || 24;
+    const step = card ? card.offsetWidth + gap : track.clientWidth * 0.8;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+
+    if (track.scrollLeft >= maxScroll - 4) {
+      track.scrollTo({ left: 0, behavior: "smooth" });
+    } else {
+      track.scrollBy({ left: step, behavior: "smooth" });
+    }
   });
+
+  prevBtn.addEventListener("click", () => {
+    const card = track.querySelector(".card");
+    const gap = parseFloat(getComputedStyle(track).gap) || 24;
+    const step = card ? card.offsetWidth + gap : track.clientWidth * 0.8;
+    track.scrollBy({ left: -step, behavior: "smooth" });
+  });
+});
 
   // 10. Minimal IntersectionObserver scroll reveals
   const observer = new IntersectionObserver(
