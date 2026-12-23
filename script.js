@@ -12,15 +12,25 @@ document.addEventListener("DOMContentLoaded", () => {
     dateInput.value = today;
   }
 
-  // 2. Sticky header shadow on scroll
+  // 2. Dynamic Island header on scroll (border-radius shrinks on scroll down, grows on scroll up)
   const header = document.getElementById("header");
-  window.addEventListener(
-    "scroll",
-    () => {
-      header.classList.toggle("scrolled", window.scrollY > 20);
-    },
-    { passive: true }
-  );
+  const updateHeaderOnScroll = () => {
+    const y = window.scrollY;
+    const isScrolled = y > 20;
+    header.classList.toggle("scrolled", isScrolled);
+
+    if (isScrolled) {
+      // Smoothly shrink border-radius from 36px down to 16px as user scrolls down, and grow back up when scrolling up
+      const progress = Math.min(Math.max((y - 20) / 400, 0), 1);
+      const radius = 36 - progress * 20;
+      header.style.setProperty("--island-radius", `${radius.toFixed(1)}px`);
+    } else {
+      header.style.removeProperty("--island-radius");
+    }
+  };
+
+  window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+  updateHeaderOnScroll();
 
   // 3. Mobile menu toggle
   const menuToggle = document.getElementById("menuToggle");
