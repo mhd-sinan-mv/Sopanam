@@ -12,22 +12,32 @@ document.addEventListener("DOMContentLoaded", () => {
     dateInput.value = today;
   }
 
-  // 2. Sticky header shadow on scroll
+  // 2. Dynamic Island header on scroll
   const header = document.getElementById("header");
-  window.addEventListener(
-    "scroll",
-    () => {
-      header.classList.toggle("scrolled", window.scrollY > 20);
-    },
-    { passive: true }
-  );
+  const updateHeaderOnScroll = () => {
+    if (!header) return;
+    const y = window.scrollY;
+    const isScrolled = y > 20;
+    header.classList.toggle("scrolled", isScrolled);
+
+    if (isScrolled) {
+      const progress = Math.min(Math.max((y - 20) / 400, 0), 1);
+      const radius = 36 - progress * 20;
+      header.style.setProperty("--island-radius", `${radius.toFixed(1)}px`);
+    } else {
+      header.style.removeProperty("--island-radius");
+    }
+  };
+
+  window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+  updateHeaderOnScroll();
 
   // 3. Mobile menu toggle
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   menuToggle?.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    const isOpen = navLinks?.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
 
   navLinks?.querySelectorAll("a").forEach((link) => {
@@ -37,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. Booking bar tab switching ("Rent a Vehicle" / "Book a Tour")
+  // 4. Booking bar tab switching
   const tabBtns = document.querySelectorAll(".tab-btn");
   const destLabel = document.getElementById("destLabel");
   const destInput = document.getElementById("destination");
@@ -72,18 +82,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
       currentMode = btn.dataset.mode;
       if (currentMode === "tour") {
-        destLabel.textContent = "Group Size / Notes";
-        destInput.placeholder = "e.g., 12 people, 2 days";
-        typeLabel.textContent = "Select Package";
+        if (destLabel) destLabel.textContent = "Group Size / Notes";
+        if (destInput) destInput.placeholder = "e.g., 12 people, 2 days";
+        if (typeLabel) typeLabel.textContent = "Select Package";
       } else {
-        destLabel.textContent = "Destination / Route";
-        destInput.placeholder = "e.g., Wayanad, Munnar, Airport";
-        typeLabel.textContent = "Vehicle Type";
+        if (destLabel) destLabel.textContent = "Destination / Route";
+        if (destInput) destInput.placeholder = "e.g., Wayanad, Munnar, Airport";
+        if (typeLabel) typeLabel.textContent = "Vehicle Type";
       }
 
-      typeSelect.innerHTML = optionsMap[currentMode]
-        .map((item) => `<option value="${item}">${item}</option>`)
-        .join("");
+      if (typeSelect) {
+        typeSelect.innerHTML = optionsMap[currentMode]
+          .map((item) => `<option value="${item}">${item}</option>`)
+          .join("");
+      }
     });
   });
 
@@ -91,10 +103,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const bookingForm = document.getElementById("bookingForm");
   bookingForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const pickup = document.getElementById("pickup").value.trim();
-    const dest = destInput.value.trim();
-    const date = dateInput.value;
-    const selected = typeSelect.value;
+    const pickup = document.getElementById("pickup")?.value.trim() || "";
+    const dest = destInput?.value.trim() || "";
+    const date = dateInput?.value || "";
+    const selected = typeSelect?.value || "";
 
     const label = currentMode === "tour" ? "Tour Package Inquiry" : "Vehicle Rental Inquiry";
     const msg =
@@ -112,14 +124,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const contactForm = document.getElementById("contactInquiryForm");
   contactForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("senderName").value.trim();
-    const phone = document.getElementById("senderPhone").value.trim();
-    const details = document.getElementById("tripDetails").value.trim();
+    const name = document.getElementById("senderName")?.value.trim() || "";
+    const phone = document.getElementById("senderPhone")?.value.trim() || "";
+    const details = document.getElementById("tripDetails")?.value.trim() || "";
 
     const msg =
       `Hi Sopanam Travels, I'd like a quote/callback:\n` +
       `• Name: ${name}\n` +
-      `• Phone: ${phone}\n` +
+      (phone ? `• Phone: ${phone}\n` : "") +
       `• Trip Details: ${details}`;
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
@@ -127,19 +139,22 @@ document.addEventListener("DOMContentLoaded", () => {
     contactForm.reset();
   });
 
-  // 7. Quick "Inquire Now" buttons pre-fill booking bar & scroll up
+  // 7. Quick "Inquire Now" buttons
   document.querySelectorAll(".quick-inquire").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = btn.dataset.item;
-      destInput.focus();
-      destInput.placeholder = `Inquiry for ${item}`;
-      document.getElementById("home").scrollIntoView({ behavior: "smooth" });
+      destInput?.focus();
+      if (destInput) destInput.placeholder = `Inquiry for ${item}`;
+      document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  // 8. Gallery filter & lightbox viewer
+  // 8. Gallery filter & lightbox viewer + Show More
+  const INITIAL_GALLERY = 3;
   const filterBtns = document.querySelectorAll(".gallery-filter");
+  const galleryGrid = document.getElementById("galleryGrid") || document.querySelector("#gallery .gallery-grid");
   const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+  const toggleGalleryBtn = document.getElementById("toggleGalleryBtn");
   const lightbox = document.getElementById("galleryLightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCaption = document.getElementById("lightboxCaption");
@@ -148,28 +163,61 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxPrev = document.getElementById("lightboxPrev");
   const lightboxNext = document.getElementById("lightboxNext");
   let activeIndex = 0;
+  let galleryExpanded = false;
+  let activeFilter = "all";
 
   const getVisibleItems = () =>
-    galleryItems.filter((item) => !item.classList.contains("is-hidden"));
+    galleryItems.filter(
+      (item) => !item.classList.contains("is-hidden") && !item.classList.contains("is-collapsed")
+    );
+
+  const renderGallery = () => {
+    const matching = galleryItems.filter((item) => {
+      const cat = (item.dataset.category || "").toLowerCase();
+      const matches = activeFilter === "all" || cat === activeFilter;
+      item.classList.toggle("is-hidden", !matches);
+      return matches;
+    });
+
+    if (!toggleGalleryBtn) return;
+
+    if (matching.length <= INITIAL_GALLERY) {
+      matching.forEach((item) => item.classList.remove("is-collapsed"));
+      toggleGalleryBtn.hidden = true;
+      return;
+    }
+
+    matching.forEach((item, idx) => {
+      item.classList.toggle("is-collapsed", !galleryExpanded && idx >= INITIAL_GALLERY);
+    });
+
+    toggleGalleryBtn.hidden = false;
+    toggleGalleryBtn.setAttribute("aria-expanded", String(galleryExpanded));
+    toggleGalleryBtn.textContent = galleryExpanded
+      ? "Show Less Photos"
+      : `Show More Photos `;
+  };
 
   const updateLightbox = () => {
     const visible = getVisibleItems();
-    if (!visible.length) return;
+    if (!visible.length || !lightboxImg) return;
     activeIndex = (activeIndex + visible.length) % visible.length;
     const item = visible[activeIndex];
     const img = item.querySelector("img");
-    lightboxImg.src = img.currentSrc || img.src;
-    lightboxImg.alt = img.alt;
-    lightboxCaption.textContent = item.dataset.caption || img.alt;
-    lightboxCounter.textContent = `${activeIndex + 1} / ${visible.length}`;
+    lightboxImg.src = img?.currentSrc || img?.src || "";
+    lightboxImg.alt = img?.alt || "";
+    if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || img?.alt || "";
+    if (lightboxCounter) lightboxCounter.textContent = `${activeIndex + 1} / ${visible.length}`;
   };
 
   const openLightbox = (item) => {
     const visible = getVisibleItems();
     activeIndex = Math.max(0, visible.indexOf(item));
     updateLightbox();
-    lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
+    if (lightbox) {
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
   };
 
   const closeLightbox = () => {
@@ -180,18 +228,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
+      activeFilter = (btn.dataset.filter || "all").toLowerCase();
       filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      galleryItems.forEach((item) => {
-        const match = filter === "all" || item.dataset.category === filter;
-        item.classList.toggle("is-hidden", !match);
-      });
+      galleryExpanded = false;
+      renderGallery();
     });
   });
 
-  galleryItems.forEach((item) => {
-    item.addEventListener("click", () => openLightbox(item));
+  toggleGalleryBtn?.addEventListener("click", () => {
+    galleryExpanded = !galleryExpanded;
+    renderGallery();
   });
+
+  galleryGrid?.addEventListener("click", (e) => {
+    const item = e.target.closest(".gallery-item");
+    if (item && !item.classList.contains("is-hidden") && !item.classList.contains("is-collapsed")) {
+      openLightbox(item);
+    }
+  });
+
+  renderGallery();
 
   lightboxClose?.addEventListener("click", closeLightbox);
   lightboxPrev?.addEventListener("click", () => {
@@ -277,4 +333,48 @@ document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
   );
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+  // 11. Mobile-only Reviews Show More (1 default, 2 more on click)
+  const MOBILE_INITIAL_REVIEWS = 1;
+  const reviewsGrid =
+    document.getElementById("reviewsGrid") ||
+    document.querySelector(".google-reviews-panel .card-grid");
+  const toggleReviewsBtn = document.getElementById("toggleReviewsBtn");
+  const mobileMq = window.matchMedia("(max-width: 720px)");
+  let reviewsExpanded = false;
+
+  const updateReviews = () => {
+    if (!reviewsGrid || !toggleReviewsBtn) return;
+    const cards = Array.from(reviewsGrid.querySelectorAll(".g-review-card"));
+    const isMobile = mobileMq.matches;
+
+    if (!isMobile || cards.length <= MOBILE_INITIAL_REVIEWS) {
+      cards.forEach((card) => card.classList.remove("is-collapsed"));
+      toggleReviewsBtn.hidden = true;
+      return;
+    }
+
+    const extraCount = cards.length - MOBILE_INITIAL_REVIEWS;
+    cards.forEach((card, idx) => {
+      card.classList.toggle("is-collapsed", !reviewsExpanded && idx >= MOBILE_INITIAL_REVIEWS);
+    });
+
+    toggleReviewsBtn.hidden = false;
+    toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
+    toggleReviewsBtn.textContent = reviewsExpanded
+      ? "Show Less Reviews"
+      : `Show More Reviews)`;
+  };
+
+  toggleReviewsBtn?.addEventListener("click", () => {
+    reviewsExpanded = !reviewsExpanded;
+    updateReviews();
+  });
+
+  mobileMq.addEventListener("change", () => {
+    if (!mobileMq.matches) reviewsExpanded = false;
+    updateReviews();
+  });
+
+  updateReviews();
 });
