@@ -1,10 +1,11 @@
 genuine reviews = done
 card contents
 hero image wayanad
-gallery images
+gallery images (use direct links if and only if it is okay)
 content and theme confirmation
-local images
-convert images into webp like formats
+local images = done
+convert images into webp like formats = done
 run lighthouse and solve all problems
-sitemap and robots
+sitemap and robots = done
 confirm preset WhatsApp messages 
+use different images for desktop and mobile hero
