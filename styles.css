@@ -306,7 +306,7 @@ a {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url("wayanad.avif");
+  background-image: url("images/wayanad.webp");
   background-size: cover;
   background-position: center;
   z-index: -2;
@@ -1456,6 +1456,16 @@ a {
     margin-bottom: 0;
     padding-top: 4.5rem;
     padding-bottom: 0;
+  }
+
+  .hero-bg{
+    position: absolute;
+    inset: 0;
+    background-image: url("images/wayanad-mobile.webp");
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    animation: heroZoom 14s ease-out forwards;
   }
   .hero-content {
     padding-bottom: 1.5rem;
