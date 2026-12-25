@@ -12,9 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
     dateInput.value = today;
   }
 
-  // 2. Dynamic Island header on scroll
+  // 2. Dynamic Island header on scroll (rAF-throttled)
   const header = document.getElementById("header");
+  let scrollTicking = false;
+
   const updateHeaderOnScroll = () => {
+    scrollTicking = false;
     if (!header) return;
     const y = window.scrollY;
     const isScrolled = y > 20;
@@ -29,7 +32,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateHeaderOnScroll);
+      }
+    },
+    { passive: true }
+  );
   updateHeaderOnScroll();
 
   // 3. Mobile menu toggle
@@ -195,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleGalleryBtn.setAttribute("aria-expanded", String(galleryExpanded));
     toggleGalleryBtn.textContent = galleryExpanded
       ? "Show Less Photos"
-      : `Show More Photos `;
+      : "Show More Photos";
   };
 
   const updateLightbox = () => {
@@ -325,20 +337,7 @@ document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
   updateArrowVisibility();
 });
 
-  // 10. Minimal IntersectionObserver scroll reveals
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14 }
-  );
-
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  // 10. Scroll reveals skipped (elements are immediately visible to avoid observer overhead)
 
   // 11. Mobile-only Reviews Show More (1 default, 2 more on click)
   const MOBILE_INITIAL_REVIEWS = 1;
@@ -369,7 +368,7 @@ document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
     toggleReviewsBtn.setAttribute("aria-expanded", String(reviewsExpanded));
     toggleReviewsBtn.textContent = reviewsExpanded
       ? "Show Less Reviews"
-      : `Show More Reviews)`;
+      : "Show More Reviews";
   };
 
   toggleReviewsBtn?.addEventListener("click", () => {

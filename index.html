@@ -5,12 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Sopanam Travels Kozhikode — Reliable cabs, Tempo Travellers (12–26 seater), luxury buses, and Wayanad & Kerala tour packages. Rated 5.0/5 on Google." />
   <title>Sopanam Travels Kozhikode | Cabs, Tempo Travellers & Tour Packages</title>
+  <link rel="icon" href="images/logo.png" type="image/png" />
+
+  <!-- Preload LCP hero images -->
+  <link rel="preload" as="image" href="images/wayanad-mobile.webp" media="(max-width: 720px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/wayanad.webp" media="(min-width: 721px)" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  </noscript>
 
   <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": "Sopanam Travels Kozhikode",
+    "telephone": "+919645204525",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Prabha Hot & Cool, Heritage Building, C/o, Railway Station Rd, Palayam",
+      "addressLocality": "Kozhikode",
+      "addressRegion": "KL",
+      "postalCode": "673002",
+      "addressCountry": "IN"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "254"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -18,7 +48,7 @@
   <header class="site-header" id="header">
     <div class="container nav-wrap">
       <a href="#home" class="brand" aria-label="Sopanam Travels Kozhikode Home">
-        <img src="images/logo.png" alt="Sopanam" class="brand-logo" />
+        <img src="images/logo.png" alt="Sopanam" class="brand-logo" width="124" height="42" decoding="async" />
         <span class="brand-suffix">Travels</span>
       </a>
 
@@ -126,7 +156,7 @@
           <!-- Card 1 -->
           <article class="card reveal">
             <div class="card-media">
-              <img src="images/fleet/innova_dzire.webp" alt="Toyota Innova SUV cab / Swift Dzire sedan cab" loading="lazy" decoding="async" />
+              <img src="images/fleet/innova_dzire.webp" alt="Toyota Innova SUV cab / Swift Dzire sedan cab" width="1344" height="595" loading="lazy" decoding="async" />
               <span class="pill">Sedan &amp; SUV</span>
             </div>
             <div class="card-body">
@@ -135,7 +165,7 @@
               <p class="card-desc">Ideal for family trips, railway/airport transfers, and comfortable hill-station drives across Kerala.</p>
               <div class="card-actions">
                 <button type="button" class="btn btn-outline quick-inquire" data-item="Toyota Innova / Swift Dzire Cab">Inquire Now</button>
-                <a href="https://wa.me/919645204525?text=Hi%2C%20I%20want%20to%20book%20a%20Toyota%20Innova%20or%20Swift%20Dzire." target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+                <a href="https://wa.me/919645204525?text=Hi%2C%20I%20want%20to%20book%20a%20Toyota%20Innova%20or%20Swift%20Dzire." target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="Book Toyota Innova or Swift Dzire on WhatsApp">WhatsApp</a>
               </div>
             </div>
           </article>
@@ -143,7 +173,7 @@
           <!-- Card 2 -->
           <article class="card reveal delay-1">
             <div class="card-media">
-              <img src="images/fleet/traveller.webp" alt="Tempo Traveller for group tours" loading="lazy" decoding="async" />
+              <img src="images/fleet/traveller.webp" alt="Tempo Traveller for group tours" width="1152" height="515" loading="lazy" decoding="async" />
               <span class="pill pill-accent">Most Popular</span>
             </div>
             <div class="card-body">
@@ -152,7 +182,7 @@
               <p class="card-desc">Spacious group travel option with pushback seats and audio system&mdash;a favorite for Wayanad group tours.</p>
               <div class="card-actions">
                 <button type="button" class="btn btn-outline quick-inquire" data-item="Tempo Traveller (12-26 Seater)">Inquire Now</button>
-                <a href="https://wa.me/919645204525?text=Hi%2C%20I%20want%20to%20enquire%20about%20a%20Tempo%20Traveller." target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+                <a href="https://wa.me/919645204525?text=Hi%2C%20I%20want%20to%20enquire%20about%20a%20Tempo%20Traveller." target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="Enquire about Tempo Traveller on WhatsApp">WhatsApp</a>
               </div>
             </div>
           </article>
@@ -160,7 +190,7 @@
           <!-- Card 3 -->
           <article class="card reveal delay-2">
             <div class="card-media">
-              <img src="images/fleet/bus.webp" alt="Luxury Mini Bus for large groups" loading="lazy" decoding="async" />
+              <img src="images/fleet/bus.webp" alt="Luxury Mini Bus for large groups" width="750" height="750" loading="lazy" decoding="async" />
               <span class="pill">Group Coach</span>
             </div>
             <div class="card-body">
@@ -169,7 +199,7 @@
               <p class="card-desc">Built for corporate outings, college trips, weddings, and multi-day Kerala pilgrimage circuits.</p>
               <div class="card-actions">
                 <button type="button" class="btn btn-outline quick-inquire" data-item="Luxury Mini Bus (28-34 Seater)">Inquire Now</button>
-                <a href="https://wa.me/919645204525?text=Hi%2C%20I%20want%20to%20enquire%20about%20a%20Luxury%20Mini%20Bus." target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+                <a href="https://wa.me/919645204525?text=Hi%2C%20I%20want%20to%20enquire%20about%20a%20Luxury%20Mini%20Bus." target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="Enquire about Luxury Mini Bus on WhatsApp">WhatsApp</a>
               </div>
             </div>
           </article>
@@ -227,7 +257,7 @@
           <!-- Package 1 -->
           <article class="card reveal">
             <div class="card-media">
-              <img src="images/packages/hill-station.webp" alt="Wayanad misty hill station" loading="lazy" decoding="async" />
+              <img src="images/packages/hill-station.webp" alt="Wayanad misty hill station" width="767" height="767" loading="lazy" decoding="async" />
               <span class="pill pill-accent">Top Pick</span>
             </div>
             <div class="card-body">
@@ -235,7 +265,7 @@
               <p class="card-meta">2 Days / 1 Night &bull; Custom Pickup</p>
               <p class="card-desc">Viewpoints, waterfalls, Edakkal Caves, and lush green ghat roads with dedicated cab or Tempo Traveller.</p>
               <div class="card-actions">
-                <a href="https://wa.me/919645204525?text=Hi%2C%20please%20share%20details%20for%20the%20Wayanad%20Tour%20Package." target="_blank" rel="noopener" class="btn btn-primary btn-block">Get Custom Quote</a>
+                <a href="https://wa.me/919645204525?text=Hi%2C%20please%20share%20details%20for%20the%20Wayanad%20Tour%20Package." target="_blank" rel="noopener" class="btn btn-primary btn-block" aria-label="Get custom quote for Wayanad Hill Station Getaway">Get Custom Quote</a>
               </div>
             </div>
           </article>
@@ -243,7 +273,7 @@
           <!-- Package 2 -->
           <article class="card reveal delay-1">
             <div class="card-media">
-              <img src="images/packages/kozhikode-city-beach.webp" alt="Kozhikode beach coastline" loading="lazy" decoding="async" />
+              <img src="images/packages/kozhikode-city-beach.webp" alt="Kozhikode beach coastline" width="862" height="862" loading="lazy" decoding="async" />
               <span class="pill">Full Day</span>
             </div>
             <div class="card-body">
@@ -251,7 +281,7 @@
               <p class="card-meta">1 Day &bull; Family &amp; Group Friendly</p>
               <p class="card-desc">Explore Kozhikode Beach, Kappad, Beypore, and iconic local food stops without rushing.</p>
               <div class="card-actions">
-                <a href="https://wa.me/919645204525?text=Hi%2C%20please%20share%20details%20for%20the%20Kozhikode%20City%20%26%20Beach%20Tour." target="_blank" rel="noopener" class="btn btn-primary btn-block">Get Custom Quote</a>
+                <a href="https://wa.me/919645204525?text=Hi%2C%20please%20share%20details%20for%20the%20Kozhikode%20City%20%26%20Beach%20Tour." target="_blank" rel="noopener" class="btn btn-primary btn-block" aria-label="Get custom quote for Kozhikode City and Beach Tour">Get Custom Quote</a>
               </div>
             </div>
           </article>
@@ -259,7 +289,7 @@
           <!-- Package 3 -->
           <article class="card reveal delay-2">
             <div class="card-media">
-              <img src="images/packages/backwater-munnar.webp" alt="Kerala backwaters and Munnar tour" loading="lazy" decoding="async" />
+              <img src="images/packages/backwater-munnar.webp" alt="Kerala backwaters and Munnar tour" width="864" height="864" loading="lazy" decoding="async" />
               <span class="pill">Multi-Day</span>
             </div>
             <div class="card-body">
@@ -267,7 +297,7 @@
               <p class="card-meta">3&ndash;5 Days &bull; All-Kerala Circuit</p>
               <p class="card-desc">Seamless outstation packages covering Munnar tea hills, Kochi, and Alappuzha backwaters.</p>
               <div class="card-actions">
-                <a href="https://wa.me/919645204525?text=Hi%2C%20please%20share%20details%20for%20the%20Kerala%20Backwaters%20%26%20Munnar%20tour." target="_blank" rel="noopener" class="btn btn-primary btn-block">Get Custom Quote</a>
+                <a href="https://wa.me/919645204525?text=Hi%2C%20please%20share%20details%20for%20the%20Kerala%20Backwaters%20%26%20Munnar%20tour." target="_blank" rel="noopener" class="btn btn-primary btn-block" aria-label="Get custom quote for Kerala Backwaters and Munnar tour">Get Custom Quote</a>
               </div>
             </div>
           </article>
@@ -663,6 +693,6 @@
       <path d="M16.004 2.667c-7.363 0-13.334 5.971-13.334 13.333 0 2.349.613 4.643 1.778 6.666L2.667 29.333l6.835-1.792a13.277 13.277 0 0 0 6.502 1.692h.006c7.362 0 13.333-5.971 13.333-13.333 0-3.562-1.387-6.911-3.906-9.43a13.255 13.255 0 0 0-9.433-3.803zm0 24.333h-.005a11.08 11.08 0 0 1-5.647-1.547l-.405-.24-4.056 1.064 1.083-3.954-.264-.419a11.055 11.055 0 0 1-1.696-5.904c0-6.122 4.982-11.104 11.106-11.104 2.966 0 5.754 1.156 7.851 3.254a11.033 11.033 0 0 1 3.252 7.853c-.003 6.123-4.984 11.104-11.219 11.104zm6.093-8.321c-.334-.167-1.976-.975-2.282-1.086-.306-.111-.529-.167-.751.167-.223.334-.862 1.086-1.057 1.309-.195.223-.389.25-.723.083-.334-.167-1.41-.52-2.685-1.657-.993-.885-1.663-1.979-1.858-2.313-.195-.334-.021-.514.146-.68.15-.15.334-.389.501-.584.167-.195.223-.334.334-.556.111-.223.056-.417-.028-.584-.083-.167-.751-1.81-1.029-2.478-.271-.65-.546-.562-.751-.573-.195-.01-.417-.012-.64-.012-.223 0-.584.083-.89.417-.306.334-1.168 1.141-1.168 2.783s1.196 3.228 1.363 3.451c.167.223 2.354 3.595 5.702 5.041.797.344 1.419.55 1.904.703.8.254 1.528.218 2.104.132.642-.096 1.976-.807 2.254-1.586.278-.779.278-1.447.195-1.586-.084-.14-.306-.223-.64-.39z"/>
     </svg>
   </a>
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
