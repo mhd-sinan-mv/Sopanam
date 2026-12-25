@@ -281,42 +281,48 @@ document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
   const track = wrapper.querySelector(".carousel-track");
   const prevBtn = wrapper.querySelector(".carousel-prev");
   const nextBtn = wrapper.querySelector(".carousel-next");
-  if (!track || !prevBtn || !nextBtn) return;
+  if (!track || !nextBtn) return;
 
-  const updateArrowVisibility = () => {
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    const atStart = track.scrollLeft <= 2;
-    const atEnd = track.scrollLeft >= maxScroll - 2;
-
-    prevBtn.hidden = atStart;
-    nextBtn.hidden = atEnd;
+  const getStep = () => {
+    const firstCard = track.querySelector(".card");
+    if (!firstCard) return Math.max(track.clientWidth * 0.8, 240);
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
+    return firstCard.getBoundingClientRect().width + gap;
   };
 
-  // Set initial state (left hidden, right visible)
-  updateArrowVisibility();
+  const updateArrowVisibility = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const current = Math.abs(track.scrollLeft);
+    const hasOverflow = maxScroll > 2;
+
+    if (prevBtn) prevBtn.hidden = !hasOverflow || current <= 2;
+    nextBtn.hidden = !hasOverflow || current >= maxScroll - 2;
+  };
+
+  const scrollByDir = (dir) => {
+    const isRtl = getComputedStyle(track).direction === "rtl";
+    const signedDir = isRtl ? -dir : dir;
+    track.scrollBy({ left: signedDir * getStep(), behavior: "smooth" });
+  };
+
+  prevBtn?.addEventListener("click", () => scrollByDir(-1));
+  nextBtn.addEventListener("click", () => scrollByDir(1));
 
   track.addEventListener("scroll", updateArrowVisibility, { passive: true });
-  window.addEventListener("resize", updateArrowVisibility);
+  window.addEventListener("resize", updateArrowVisibility, { passive: true });
 
-  nextBtn.addEventListener("click", () => {
-    const card = track.querySelector(".card");
-    const gap = parseFloat(getComputedStyle(track).gap) || 24;
-    const step = card ? card.offsetWidth + gap : track.clientWidth * 0.8;
-    const maxScroll = track.scrollWidth - track.clientWidth;
-
-    if (track.scrollLeft >= maxScroll - 4) {
-      track.scrollTo({ left: 0, behavior: "smooth" });
-    } else {
-      track.scrollBy({ left: step, behavior: "smooth" });
+  track.querySelectorAll("img").forEach((img) => {
+    if (!img.complete) {
+      img.addEventListener("load", updateArrowVisibility, { once: true });
     }
   });
 
-  prevBtn.addEventListener("click", () => {
-    const card = track.querySelector(".card");
-    const gap = parseFloat(getComputedStyle(track).gap) || 24;
-    const step = card ? card.offsetWidth + gap : track.clientWidth * 0.8;
-    track.scrollBy({ left: -step, behavior: "smooth" });
-  });
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(updateArrowVisibility);
+    ro.observe(track);
+  }
+
+  updateArrowVisibility();
 });
 
   // 10. Minimal IntersectionObserver scroll reveals
