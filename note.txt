@@ -11,3 +11,5 @@ confirm preset WhatsApp messages
 use different images for desktop and mobile hero = done
 
 test it by lively deploying on msinan22
+
+gallery images are locally added but a preconnect for google content is added inside head , so images from profile is currently using , if i find that performs good , i keep it , else i move with locally saved gallery images
