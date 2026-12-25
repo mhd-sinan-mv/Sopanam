@@ -1443,7 +1443,10 @@ a {
     background-size: cover;
     background-position: center;
     z-index: -2;
-    animation: heroZoom 14s ease-out forwards;
+    animation: none;
+  }
+  .reveal-up {
+    animation: none;
   }
   .hero-content {
     padding-bottom: 1.5rem;

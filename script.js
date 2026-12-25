@@ -12,22 +12,32 @@ document.addEventListener("DOMContentLoaded", () => {
     dateInput.value = today;
   }
 
-  // 2. Dynamic Island header on scroll (rAF-throttled)
+  // 2. Dynamic Island header on scroll (rAF-throttled, no forced reflow)
   const header = document.getElementById("header");
   let scrollTicking = false;
+  let lastScrolled = null;
+  let lastRadius = "";
 
   const updateHeaderOnScroll = () => {
     scrollTicking = false;
     if (!header) return;
     const y = window.scrollY;
     const isScrolled = y > 20;
-    header.classList.toggle("scrolled", isScrolled);
+
+    if (isScrolled !== lastScrolled) {
+      lastScrolled = isScrolled;
+      header.classList.toggle("scrolled", isScrolled);
+    }
 
     if (isScrolled) {
       const progress = Math.min(Math.max((y - 20) / 400, 0), 1);
-      const radius = 36 - progress * 20;
-      header.style.setProperty("--island-radius", `${radius.toFixed(1)}px`);
-    } else {
+      const radius = `${(36 - progress * 20).toFixed(1)}px`;
+      if (radius !== lastRadius) {
+        lastRadius = radius;
+        header.style.setProperty("--island-radius", radius);
+      }
+    } else if (lastRadius !== "") {
+      lastRadius = "";
       header.style.removeProperty("--island-radius");
     }
   };
@@ -42,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     { passive: true }
   );
-  updateHeaderOnScroll();
+  requestAnimationFrame(updateHeaderOnScroll);
 
   // 3. Mobile menu toggle
   const menuToggle = document.getElementById("menuToggle");
@@ -334,7 +344,7 @@ document.querySelectorAll(".carousel-wrapper").forEach((wrapper) => {
     ro.observe(track);
   }
 
-  updateArrowVisibility();
+  requestAnimationFrame(updateArrowVisibility);
 });
 
   // 10. Scroll reveals skipped (elements are immediately visible to avoid observer overhead)
